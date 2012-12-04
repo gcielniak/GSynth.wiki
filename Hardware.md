@@ -1,4 +1,9 @@
-## Hardware
+## Chip Connections
+
+### Pokey
+![pokey connection](https://github.com/gcielniak/GSynth/blob/master/images/pokey_conn.png)
+
+## Microcontrollers 
 
 To program microcontrollers without the need of removing them from the board, it is necessary to use a bootloader - a program that resides in a dedicated part of the microcontroller's memory which can be invoked at the start up.
 ### USB microcontrollers
