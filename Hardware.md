@@ -1,9 +1,15 @@
 ## Chip Connections
 
 ### Pokey
-![pokey](https://github.com/gcielniak/GSynth/raw/master/images/pokey_conn.png)
-![pokey](https://github.com/gcielniak/GSynth/raw/master/images/pokey_conn_1.png)
 
+Pokey requires the following connections:
+* input: x4 address (A0-A3), x8 data (D0-D7), x1 clock (CLK), x1 chip select (CSx), x1 read/write (RW);
+* output: x1 mono signal (AUD_x).
+
+![pokey](https://github.com/gcielniak/GSynth/raw/master/images/pokey_conn.png)
+
+The clock signal should be normally 1.7897725 MHz (NTSC), 1.7734470 MHz for PAL. In the proposed synthesiser the frequency is set to 2 MHz as it is easier to generate the clock signal from the microcontroller's 16 MHz clock. Other (lower) clock frequencies are possible but might affect the reading/writing routines.
+ 
 ## Microcontrollers 
 
 To program microcontrollers without the need of removing them from the board, it is necessary to use a bootloader - a program that resides in a dedicated part of the microcontroller's memory which can be invoked at the start up.
