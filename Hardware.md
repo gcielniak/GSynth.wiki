@@ -1,7 +1,7 @@
 ## Chip Connections
 
 ### Pokey
-![pokey connection](https://github.com/gcielniak/GSynth/blob/master/images/pokey_conn.png)
+![pokey connection](https://github.com/gcielniak/GSynth/master/images/pokey_conn.png)
 
 ## Microcontrollers 
 
