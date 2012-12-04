@@ -13,7 +13,7 @@ The original V-USB library needs a couple of changes to be usable with own proje
  * ATMega16: High Fuse: 0xC8, Low Fuse: 0xDF, Lock Fuse: 0x2F, address: 0x3800;
  * ATMega32: High Fuse: 0xCA, Low Fuse: 0xDF, Lock Fuse: 0x2F, address: 0x7800
 
-### Firmware
+## Firmware
 
 One important functionality of the proposed synth is MIDI communication over USB. For standard microcontrollers this is realised by help of the V-USB library. For USB microcontrollers this functionality is based on the LUFA library.
 
