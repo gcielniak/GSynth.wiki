@@ -1,14 +1,17 @@
 ## Hardware
 
-To program microcontrollers without the need of removing the part from the board, it is necessary to use a bootloader - a program that resides in a dedicated part of the microcontroller's memory which can be invoked at the start up. Ordinary ATMEL microcontrollers (without the USB support) require a separate procedure for uploading the bootloader (using some other programmer). The current version of the synth boards use USBaspLoader (based on the V-USB library) that can be programmed using the AvrDude software. ATMEL USB microcontrollers have a factory burnt-in default bootloader (USB DFU Bootloader) and can be programmed using the Flip software.
+To program microcontrollers without the need of removing them from the board, it is necessary to use a bootloader - a program that resides in a dedicated part of the microcontroller's memory which can be invoked at the start up.
+### USB microcontrollers
+ATMEL USB microcontrollers (including MEGA32U4 used in the synthesiser) have a factory burnt-in default bootloader (USB DFU Bootloader) and can be programmed by using the Flip software. Some of the prototypes are based on [Teensy++ 2.0](http://www.pjrc.com/teensy/) that come with their own programmer available at the manufacturer's site.
 
-### USBaspLoader
-* needs some changes to the sources (usb pins and init condition)
-* USBasp driver
+### V-USB
+The older versions of the synthesiser come with ordinary ATMEL microcontrollers (without the USB support ,e.g. ATMEGA32). These devices require a special circuit that will enable USB communication and a separate bootloader for programming (i.e., [V-USB](http://www.obdev.at/products/vusb/index.html)). This bootloader is supported by the AvrDude software. 
 
-ATMega16: High Fuse: 0xC8, Low Fuse: 0xDF, Lock Fuse: 0x2F, address: 0x3800 
-
-ATMega32: High Fuse: 0xCA, Low Fuse: 0xDF, Lock Fuse: 0x2F, address: 0x7800
+The original V-USB library needs a couple of changes to be usable with own projects:
+* needs some changes to the sources (usb pins and init condition);
+* requires programming of fuses
+ * ATMega16: High Fuse: 0xC8, Low Fuse: 0xDF, Lock Fuse: 0x2F, address: 0x3800;
+ * ATMega32: High Fuse: 0xCA, Low Fuse: 0xDF, Lock Fuse: 0x2F, address: 0x7800
 
 ### Firmware
 
