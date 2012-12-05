@@ -8,8 +8,30 @@ Pokey requires the following connections:
 
 ![pokey](https://github.com/gcielniak/GSynth/raw/master/images/pokey_conn.png)
 
-The clock signal should be normally 1.7897725 MHz (NTSC), 1.7734470 MHz for PAL. In the proposed synthesiser the frequency is set to 2 MHz as it is easier to generate the clock signal from the microcontroller's 16 MHz clock. Other (lower) clock frequencies are possible but might affect the reading/writing routines.
- 
+The clock signal should be normally set to 1.7897725 MHz for NTSC or 1.7734470 MHz for PAL. In the proposed synthesiser the frequency is set to 2 MHz as it is easier to generate the clock signal from the microcontroller's 16 MHz clock. Other (lower) clock frequencies are possible but might affect the reading/writing routines.
+
+The address bus selects one of the 16 data registers. In Pokey, different registers are accessible and read and write times (refer to the following table). Since the audio registers cannot be read directly, their copy should be stored in the microcontroller's RAM.
+
+<table>
+<caption>POKEY registers</caption>
+<th>Address</th><th colspan="2">Write</th><th colspan="2">Read</th>
+<tr><td></td><td>Name</td><td>Description</td><td>Name</td><td>Description</td></tr>
+<tr><td>0</td><td>AUDF1</td><td>audio channel 1 frequency</td><td>POT0</td><td>value of potentiometer 0</td><tr><td>1</td><td>AUDC1</td><td>audio channel 1 control</td><td>POT1</td><td>value of potentiometer 1</td><tr><td>2</td><td>AUDF2</td><td>audio channel 2 frequency</td><td>POT2</td><td>value of potentiometer 2</td><tr><td>3</td><td>AUDC2</td><td>audio channel 2 control</td><td>POT3</td><td>value of potentiometer 3</td><tr><td>4</td><td>AUDF3</td><td>audio channel 3 frequency</td><td>POT4</td><td>value of potentiometer 4</td><tr><td>5</td><td>AUDC3</td><td>audio channel 3 control</td><td>POT5</td><td>value of potentiometer 5</td><tr><td>6</td><td>AUDF4</td><td>audio channel 4 frequency</td><td>POT6</td><td>value of potentiometer 6</td><tr><td>7</td><td>AUDC5</td><td>audio channel 4 control</td><td>POT7</td><td>value of potentiometer 7</td><tr><td>8</td><td>AUDCTL</td><td>audio control</td><td>ALLPOT</td><td>state of potentiometer lines</td></tr>
+<tr><td>9</td><td>STIMER</td><td>start timers</td><td>KBCODE</td><td>keyboard code</td></tr>
+<tr><td>A</td><td>SKRES</td><td>serial port status (SKSTAT) reset</td><td>RANDOM</td><td>random number</td></tr>
+<tr><td>B</td><td>POTGO</td><td>start scanning potentiometers</td><td></td><td></td></tr>
+<tr><td>C</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>D</td><td>SEROUT</td><td>serial port output</td><td>SERIN</td><td>serial port input</td></tr>
+<tr><td>E</td><td>IRQEN</td><td>enable interrupt</td><td>IRQST</td><td>interrupt status</td></tr>
+<tr><td>F</td><td>SKCTLS</td><td>serial port control</td><td>SKSTAT</td><td>serial port status</td></tr>
+</table>
+
+Writing to registers involves the following steps:
+- set write enable (RW=0), set addresses and data values, select chip (CSx=0), wait for the address and data to be written, deselect the chip (CSx=1). Addresses are written on the raising edge of CLK signal and data on the next falling edge. The worst case scenario is 2 CLK cycles which corresponds to 1 us @ CLK=2MHz.
+
+Reading from registers involves the following steps:
+- set read enable (RW=1), set address, select chip (CSx=0), wait for the address to be written, read data, deselect the chip (CSx=1). Addresses are written on the raising edge of CLK signal and data is available on the next falling edge. The worst case scenario is 2 CLK cycles which corresponds to 1 us @ CLK=2MHz.
+
 ## Microcontrollers 
 
 To program microcontrollers without the need of removing them from the board, it is necessary to use a bootloader - a program that resides in a dedicated part of the microcontroller's memory which can be invoked at the start up.
