@@ -10,7 +10,7 @@ Pokey requires the following connections:
 
 The clock signal should be normally set to 1.7897725 MHz for NTSC or 1.7734470 MHz for PAL. In the proposed synthesiser the frequency is set to 2 MHz as it is easier to generate the clock signal from the microcontroller's 16 MHz clock. Other (lower) clock frequencies are possible but might affect the reading/writing routines.
 
-The address bus selects one of the 16 data registers. In Pokey, different registers are accessible and read and write times (refer to the following table). Since the audio registers cannot be read directly, their copy should be stored in the microcontroller's RAM.
+The address bus selects one of the 16 data registers. In Pokey, different registers are accessible at read and write times (refer to the following table). Since the audio registers cannot be read directly, their copy should be stored in the microcontroller's RAM.
 
 <table>
 <caption>POKEY registers</caption>
