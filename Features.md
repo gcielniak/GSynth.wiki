@@ -110,24 +110,28 @@ SID Filter Cut-off	NRPN: 0x5A	[0-7]
 SID Filter Resonance	NRPN: 0x5B	[0-15]	
 
 
-Sysex Protocol
+### Sysex Protocol
+
 F0 7D AA BB CC DD F7
+
 AA: command [xyyyyyy]
-x:
-1 - send back response (all read commands should have this one set)
+
+x: 1 - send back the response (all read commands should have this bit set)
+
 yyyyyy:
-0x00 - synth reset, length = 4
-0x01 - get synth name, length = 4 (response: variable length)
-0x02 - get clock divider, length = 4 (response: length 5, [BB = value 7b])
-0x03 - set clock divider [BB = value 7b], length = 5
-0x04 - chip reset [BB chip 3b], length = 5
-0x05 - chip read [BB CC = chip 3b, address 10b], length = 6 (response: length 7, [BB CC DD = chip 3b, address 10b, data 8b])
-0x06 - chip write [BB CC DD = chip 3b, address 10b, data 8b], length = 7
-0x07 - get max chips, length = 4 (response: length 5, [BB = value 7b])
-0x08 - get max chip address, length = 4 (response: 6 [BB CC = value 14b])
-0x09 - user memory read [BB CC - address 13b], length = 6 (response: length 7 [BB CC DD = address 13b, data 8b])
-0x0A - user memory write [BB CC DD = address 13b, data 8b], length = 7
-0x0B - get max user address, length = 4 (response: length 6 [BB CC - address 13b])
+* 0x00 - synth reset, length = 4
+* 0x01 - get synth name, length = 4 (response: variable length)
+* 0x02 - get clock divider, length = 4 (response: length 5, [BB = value 7b])
+* 0x03 - set clock divider [BB = value 7b], length = 5
+* 0x04 - chip reset [BB chip 3b], length = 5
+* 0x05 - chip read [BB CC = chip 3b, address 10b], length = 6 (response: length 7, [BB CC DD = chip 3b, address 10b, data 8b])
+* 0x06 - chip write [BB CC DD = chip 3b, address 10b, data 8b], length = 7
+* 0x07 - get max chips, length = 4 (response: length 5, [BB = value 7b])
+* 0x08 - get max chip address, length = 4 (response: 6 [BB CC = value 14b])
+* 0x09 - user memory read [BB CC - address 13b], length = 6 (response: length 7 [BB CC DD = address 13b, data 8b])
+* 0x0A - user memory write [BB CC DD = address 13b, data 8b], length = 7
+* 0x0B - get max user address, length = 4 (response: length 6 [BB CC - address 13b])
+
 Instruments
 
 Generic
