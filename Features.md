@@ -130,7 +130,7 @@ yyyyyy:
 * 0x08 - get max chip address, length = 4 (response: 6 [BB CC = value 14b])
 * 0x09 - user memory read [BB CC - address 13b], length = 6 (response: length 7 [BB CC DD = address 13b, data 8b])
 * 0x0A - user memory write [BB CC DD = address 13b, data 8b], length = 7
-* 0x0B - get max user address, length = 4 (response: length 6 [BB CC - address 13b])
+* 0x0B - get max user address, length = 4 (response: length 7 [BB CC DD - address 21b])
 
 Instruments
 
