@@ -16,7 +16,7 @@
 
 1 AY-3-8910 and 4 YM2149F available.
 
-### [Philips SAA 1099](http://en.wikipedia.org/wiki/Philips_SAA_1099)
+### [Philips SAA 1099](http://en.wikipedia.org/wiki/Philips_SAA_1099), [datasheet](http://www.vgmpf.com/Wiki/images/c/cd/SAA1099_-_Manual_-_1986.pdf)
 
 ![saa1099](https://github.com/gcielniak/GSynth/raw/master/images/SAA1099.png)
 
